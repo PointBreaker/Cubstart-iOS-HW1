@@ -17,7 +17,15 @@ class HW1Questions {
     ///   - count: Target length of file name (excluding the file type)
     /// - Returns: An array of file names whose excluded file type length matches `count`.
     func getFileNames(for filenames: [String], withCount count: Int) -> [String] {
-        return []
+        var results: [String] = []
+        for filename in filenames {
+            let substrings = filename.split(separator: ".")
+            let filenameWithoutExtension = substrings[0]
+            if filenameWithoutExtension.count == count {
+                results.append(filename)
+            }
+        }
+        return results
     }
     
     
@@ -38,6 +46,23 @@ class HW1Questions {
     ///   - escapeIndex: The ending index
     /// - Returns: A boolean. True if we can escape. False otherwise.
     func canEscape(withDirections directions: [[Direction]], startingIndex: Int, escapeIndex: Int) -> Bool {
+        for instructions in directions {
+            var pos = startingIndex
+            for direction in instructions {
+                switch direction {
+                case .left:
+                    pos -= 1
+                case .right:
+                    pos += 1
+                default:
+                    pos = -1
+                    break
+                }
+            }
+            if pos == escapeIndex {
+                return true
+            }
+        }
         return false
     }
     
